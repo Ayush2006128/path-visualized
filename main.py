@@ -1,6 +1,7 @@
 import pygame
 from ui.ui_constants import WIDTH
-from logic.algorithms.astar import algorithm
+from logic.algorithms.astar import astar_algorithm
+from logic.algorithms.dijkstra import dijkstra_algorithm
 from ui.frontend import make_grid, draw, WIN
 
 def main(win, width):
@@ -47,7 +48,7 @@ def main(win, width):
                     for row in grid:
                         for node in row:
                             node.update_neighbors(grid)
-                    algorithm(lambda: draw(win, grid, ROWS, width), grid, start, end)
+                    dijkstra_algorithm(lambda: draw(win, grid, ROWS, width), grid, start, end)
                 if event.key == pygame.K_c:
                     start = None
                     end = None
