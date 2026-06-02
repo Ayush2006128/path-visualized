@@ -1,7 +1,7 @@
 import pygame
 from ui.ui_constants import WIDTH
-from logic.algorithms.astar import astar_algorithm
-from logic.algorithms.dijkstra import dijkstra_algorithm
+from logic.algorithms.astar import AStar
+from logic.algorithms.dijkstra import Dijkstra
 from ui.frontend import make_grid, draw, WIN
 
 def main(win, width):
@@ -42,13 +42,18 @@ def main(win, width):
                 if node == end:
                     end = None
 
-            # Spacebar to Run, 'C' to Clear
+            # Spacebar or D for Dijkstra, A for A*, C to Clear
             if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_SPACE and start and end:
+                if event.key in (pygame.K_SPACE, pygame.K_d) and start and end:
                     for row in grid:
                         for node in row:
                             node.update_neighbors(grid)
-                    dijkstra_algorithm(lambda: draw(win, grid, ROWS, width), grid, start, end)
+                    Dijkstra(grid, start, end).solve(lambda: draw(win, grid, ROWS, width))
+                if event.key == pygame.K_a and start and end:
+                    for row in grid:
+                        for node in row:
+                            node.update_neighbors(grid)
+                    AStar(grid, start, end).solve(lambda: draw(win, grid, ROWS, width))
                 if event.key == pygame.K_c:
                     start = None
                     end = None
